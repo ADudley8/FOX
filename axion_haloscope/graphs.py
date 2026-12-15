@@ -730,7 +730,8 @@ def plot_filtered_data(metadata, invalid_files, mode, run_dir):
         end_date = max( valid_files_df[1].max(), invalid_files_df[2].max())
         time_interval = pd.Timedelta(hours=24)
         bin_num = int( (end_date - start_date) / time_interval)
-
+        if bin_num == 0:
+            bin_num = 1
         data = [valid_files_df[1], invalid_metadata[2], invalid_high_power[2], invalid_high_noise[2],
                 invalid_power_zeros[2], invalid_bandwidth[2], invalid_res_freq_zeros[2]]
         labels = [f"valid files (n = {len(valid_files_df[1])})", f"missing metadata (n = {len(invalid_metadata[2])})",
@@ -747,7 +748,8 @@ def plot_filtered_data(metadata, invalid_files, mode, run_dir):
         end_date = valid_files_df[1].max()
         time_interval = pd.Timedelta(hours=0.1)
         bin_num = int( (end_date - start_date) / time_interval)
-
+        if bin_num == 0:
+            bin_num = 1
         vs_time_hist(valid_files_df[1], bin_num, (start_date, end_date), f"valid files (n = {len(valid_files_df[1])})", "Number of files", 
                      "Spectra files per day (before timestamp filter)", run_dir/"spectra_hist.png")
 
@@ -783,9 +785,9 @@ def plot_filtered_data(metadata, invalid_files, mode, run_dir):
     if all_dates[-1] < overall_end:
         all_dates.append(overall_end)
         count_all.append(count_all[-1])
-
-    plot_events_against_time(invalid_dates, valid_dates, all_dates, count_invalid, 
-                             count_valid, count_all, "Evolution of number of events w.r.t. time", "events_against_time_pre_cut.png", run_dir)
+    if len(invalid_files) != 0:
+        plot_events_against_time(invalid_dates, valid_dates, all_dates, count_invalid, 
+                                 count_valid, count_all, "Evolution of number of events w.r.t. time", "events_against_time_pre_cut.png", run_dir)
 
 
 def plot_filtered_data2(metadata, invalid_files, mode, run_dir):
@@ -810,7 +812,8 @@ def plot_filtered_data2(metadata, invalid_files, mode, run_dir):
         end_date = max( valid_files_df[1].max(), invalid_files_df[2].max())
         time_interval = pd.Timedelta(hours=24)
         bin_num = int( (end_date - start_date) / time_interval)
-
+        if bin_num == 0:
+            bin_num = 1
 
         data = (valid_files_df[1], invalid_metadata[2], invalid_high_power[2], invalid_high_noise[2],
                 invalid_power_zeros[2], invalid_bandwidth[2], invalid_res_freq_zeros[2], invalid_time[2])
@@ -827,7 +830,8 @@ def plot_filtered_data2(metadata, invalid_files, mode, run_dir):
         end_date = valid_files_df[1].max()
         time_interval = pd.Timedelta(hours=0.1)
         bin_num = int( (end_date - start_date) / time_interval)
-
+        if bin_num == 0:
+            bin_num = 1
         vs_time_hist(valid_files_df[1], bin_num, (start_date, end_date),
                      f"valid files (n = {len(valid_files_df[1])})", "Number of files",
                      f"Spectra files per day (post timestamp filter) n = {len(valid_files_df[0])}",
@@ -866,6 +870,6 @@ def plot_filtered_data2(metadata, invalid_files, mode, run_dir):
     if all_dates[-1] < overall_end:
         all_dates.append(overall_end)
         count_all.append(count_all[-1])
-
-    plot_events_against_time(invalid_dates, valid_dates, all_dates, count_invalid, 
-                             count_valid, count_all, "Evolution of number of events w.r.t. time", "events_against_time_post_cut.png", run_dir)
+    if len(invalid_files) != 0:
+        plot_events_against_time(invalid_dates, valid_dates, all_dates, count_invalid, 
+                                 count_valid, count_all, "Evolution of number of events w.r.t. time", "events_against_time_post_cut.png", run_dir)
